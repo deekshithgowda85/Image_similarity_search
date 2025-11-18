@@ -7,7 +7,13 @@ import os
 import logging
 from flask import Flask, request, jsonify, render_template_string
 from werkzeug.utils import secure_filename
-from model_utils import initialize_model, extract_features, calculate_similarity
+from model_utils import (
+    initialize_model, 
+    initialize_classifier_model,
+    extract_features, 
+    calculate_similarity,
+    generate_search_query_from_image
+)
 from image_fetcher import fetch_images_from_apis
 import time
 
@@ -24,10 +30,11 @@ app.config['ALLOWED_EXTENSIONS'] = {'jpg', 'jpeg', 'png', 'gif', 'webp'}
 # Create upload folder if it doesn't exist
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
-# Initialize model at startup
-logger.info("🚀 Loading ResNet50 model...")
+# Initialize models at startup
+logger.info("🚀 Loading ResNet50 models...")
 model, transform = initialize_model()
-logger.info("✅ Model loaded successfully!")
+classifier, classifier_transform = initialize_classifier_model()
+logger.info("✅ Models loaded successfully!")
 
 
 def allowed_file(filename: str) -> bool:
@@ -50,9 +57,10 @@ def search_similar_images(uploaded_file_path: str, query: str = None) -> dict:
     try:
         start_time = time.time()
         
+        # Generate search query from image content using AI if no query provided
         if not query or query.strip() == '':
-            filename = os.path.basename(uploaded_file_path)
-            query = generate_query_from_filename(filename)
+            logger.info("🤖 No query provided - using AI to analyze image content...")
+            query = generate_search_query_from_image(uploaded_file_path, classifier, classifier_transform)
         
         logger.info(f"🔍 Searching for: '{query}'")
         

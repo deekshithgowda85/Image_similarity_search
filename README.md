@@ -2,19 +2,39 @@
 
 ## Overview
 
-A powerful image similarity search system that uses deep learning (ResNet50) to find visually similar images from the web. Upload any image, and the system will automatically fetch 10 similar images from Pexels and Unsplash, rank them by similarity, and display the results in a beautiful web interface.
+A powerful image similarity search system that uses deep learning (ResNet50) to find visually similar images from the web. Upload any image, and the system will:
+1. **🤖 Analyze the image content** using AI (ImageNet classification)
+2. **🔍 Generate smart search keywords** based on what it recognizes
+3. **🌐 Search Pexels and Unsplash** for similar images
+4. **📊 Rank results** by visual similarity using deep learning features
+
+No need to type search queries - the AI understands what's in your image!
 
 ---
 
 ## ✨ Features
 
-- 🤖 **Deep Learning**: ResNet50 pretrained on ImageNet for feature extraction
-- 🌐 **Web Scraping**: Automatically fetches images from Pexels and Unsplash APIs
+- 🤖 **AI-Powered Recognition**: Automatically identifies objects, animals, scenes in your image
+- 🔍 **Smart Query Generation**: Creates search keywords from image content (no manual input needed)
+- 🧠 **Deep Learning**: ResNet50 pretrained on ImageNet for feature extraction
+- 🌐 **Multi-Source Search**: Automatically fetches images from Pexels and Unsplash APIs
 - 📊 **Similarity Ranking**: Cosine similarity scoring with percentage display
 - 🎨 **Modern UI**: Drag-and-drop upload with responsive design
 - 🚀 **Fast Processing**: Efficient feature extraction and comparison
-- 💡 **Smart Query**: Auto-generates search queries from filenames
-- 📱 **Mobile Friendly**: Fully responsive design
+- � **Mobile Friendly**: Fully responsive design
+
+---
+
+## 🎯 How It Works
+
+1. **Upload Image**: Drag & drop or select any image
+2. **AI Analysis**: ResNet50 classifier identifies what's in the image (e.g., "dog", "mountain", "car")
+3. **Smart Search**: Automatically searches Pexels/Unsplash using AI-generated keywords
+4. **Feature Extraction**: Extracts 2048-dimensional feature vectors from all images
+5. **Similarity Scoring**: Ranks results by cosine similarity (0-100%)
+6. **Display Results**: Shows top similar images with scores
+
+**Example**: Upload a photo of a golden retriever → AI recognizes "golden retriever" → Searches for "golden retriever" → Returns visually similar dog images ranked by similarity
 
 ---
 
